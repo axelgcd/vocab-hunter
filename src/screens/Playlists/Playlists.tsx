@@ -1,5 +1,7 @@
 import { useNavigation } from "@react-navigation/native";
+import { StatusBar } from "expo-status-bar";
 import { Button, Text, View } from "react-native";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 
 const Playlists = (props: any) => {
   const navigation: any = useNavigation();
@@ -11,7 +13,12 @@ const Playlists = (props: any) => {
       </Text>
       <Button
         title="classrooms"
-        onPress={() => navigation.navigate("Classrooms")}
+        onPress={() =>
+          navigation.navigate("Classrooms", {
+            screen: "Classrooms2",
+            params: { name: "Classroom2 test" },
+          })
+        }
       />
     </View>
   );

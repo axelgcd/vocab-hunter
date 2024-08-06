@@ -4,8 +4,6 @@ import "react-native-gesture-handler";
 import React from "react";
 import { createStackNavigator } from "@react-navigation/stack";
 import MyTabs from "./src/Navigation/TabNavigator";
-import Header from "./src/Header";
-import Navigation from "./src/Navigation/PlaylistsStack";
 
 const Stack = createStackNavigator();
 export default function App() {

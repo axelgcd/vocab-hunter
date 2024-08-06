@@ -7,7 +7,14 @@ const Tab = createBottomTabNavigator();
 
 function MyTabs() {
   return (
-    <Tab.Navigator>
+    <Tab.Navigator
+      screenOptions={{
+        headerShown: false,
+        tabBarActiveTintColor: "#047857",
+        tabBarInactiveTintColor: "#94A3B8",
+        tabBarStyle: { height: 55 },
+      }}
+    >
       <Tab.Screen
         name="Classrooms"
         component={ClassroomsStack}
@@ -16,10 +23,6 @@ function MyTabs() {
           tabBarIcon: ({ color, size }) => (
             <FontAwesome5 name="users" color={color} size={size} />
           ),
-          tabBarActiveTintColor: "#047857",
-          tabBarInactiveTintColor: "#94A3B8",
-          tabBarStyle: { height: 55 },
-          headerShown: false,
         }}
       />
       <Tab.Screen
@@ -30,10 +33,6 @@ function MyTabs() {
           tabBarIcon: ({ color, size }) => (
             <FontAwesome5 name="home" color={color} size={size} />
           ),
-          tabBarActiveTintColor: "#047857",
-          tabBarInactiveTintColor: "#94A3B8",
-          tabBarStyle: { height: 55 },
-          headerShown: false,
         }}
       />
       <Tab.Screen
@@ -44,10 +43,6 @@ function MyTabs() {
           tabBarIcon: ({ color, size }) => (
             <AntDesign name="pluscircle" color={color} size={size} />
           ),
-          tabBarActiveTintColor: "#047857",
-          tabBarInactiveTintColor: "#94A3B8",
-          tabBarStyle: { height: 55 },
-          headerShown: false,
         }}
       />
     </Tab.Navigator>

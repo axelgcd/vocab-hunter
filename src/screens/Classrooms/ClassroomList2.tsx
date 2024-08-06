@@ -1,6 +1,7 @@
 import { useNavigation } from "@react-navigation/native";
 import { Button, Text, View } from "react-native";
-import Header from "../../Header";
+import Header from "../../components/Header";
+import WrapperContainer from "../../components/WrapperContainer";
 
 const ClassroomList2 = ({
   route,
@@ -10,8 +11,7 @@ const ClassroomList2 = ({
   const navigation: any = useNavigation();
   const name = route.params.name || "Classroom";
   return (
-    <>
-      <Header title={name} secondTitle={null} />
+    <WrapperContainer title={name} goBack>
       <View className="flex flex-row justify-center items-center">
         <Text className="text-red-600 ">
           Open up classroom2.js to start working on your app!
@@ -21,7 +21,7 @@ const ClassroomList2 = ({
           onPress={() => navigation.navigate("Playlists")}
         />
       </View>
-    </>
+    </WrapperContainer>
   );
 };
 

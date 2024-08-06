@@ -17,7 +17,7 @@ const WrapperContainer: React.FC<MyComponentProps> = ({
   goBack,
 }) => {
   return (
-    <View className="flex flex-col h-full w-full bg-white">
+    <View className="flex flex-col h-full w-full bg-white px-8">
       <Header title={title} secondTitle={secondTitle} goBack={goBack} />
       {children}
     </View>

@@ -10,7 +10,7 @@ const Header = (props: {
   const navigation = useNavigation();
   const goBack = props.goBack || false;
   return (
-    <View className="relative flex flex-row w-full justify-between items-center bg-white py-4 px-4">
+    <View className="relative flex flex-row w-full justify-between items-center py-4">
       <View className="w-8">
         {goBack && (
           <Pressable
@@ -22,7 +22,7 @@ const Header = (props: {
           </Pressable>
         )}
       </View>
-      <Text className="text-xl">{props.title}</Text>
+      <Text className="text-xl font-medium">{props.title}</Text>
       {props.secondTitle && (
         <Text className="text-lg">{props.secondTitle}</Text>
       )}

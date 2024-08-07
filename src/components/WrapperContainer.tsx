@@ -1,5 +1,4 @@
 import { View } from "react-native";
-
 import Header from "./Header";
 import { ReactNode } from "react";
 
@@ -17,7 +16,7 @@ const WrapperContainer: React.FC<MyComponentProps> = ({
   goBack,
 }) => {
   return (
-    <View className="flex flex-col h-full w-full bg-white">
+    <View className="flex flex-col h-full w-full bg-white px-6">
       <Header title={title} secondTitle={secondTitle} goBack={goBack} />
       {children}
     </View>

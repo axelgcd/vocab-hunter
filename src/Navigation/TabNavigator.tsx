@@ -14,6 +14,7 @@ function MyTabs() {
         tabBarInactiveTintColor: "#94A3B8",
         tabBarStyle: { height: 55 },
       }}
+      initialRouteName="Playlists"
     >
       <Tab.Screen
         name="Classrooms"

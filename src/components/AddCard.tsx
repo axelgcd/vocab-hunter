@@ -1,4 +1,4 @@
-import { View, TextInput, Text, TouchableOpacity } from "react-native";
+import { Text, TouchableOpacity } from "react-native";
 import { FontAwesome6 } from "@expo/vector-icons";
 
 const AddCard = (props: { text: string; redirectTo: () => void }) => {

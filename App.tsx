@@ -8,8 +8,8 @@ import MyTabs from "./src/Navigation/TabNavigator";
 const Stack = createStackNavigator();
 export default function App() {
   return (
-    <SafeAreaProvider className="flex">
-      <SafeAreaView className="flex flex-row w-full h-full">
+    <SafeAreaProvider>
+      <SafeAreaView className="min-h-screen h-full">
         <NavigationContainer>
           <MyTabs />
         </NavigationContainer>

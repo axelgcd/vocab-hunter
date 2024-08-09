@@ -47,7 +47,7 @@ const Playlists = (props: any) => {
         <AddCard
           text={"Create new playlist"}
           redirectTo={() => {
-            console.log("Redirecting to create new playlist");
+            navigation.navigate("CreatePlaylist");
           }}
         />
       </ScrollView>

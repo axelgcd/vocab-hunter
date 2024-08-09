@@ -23,11 +23,9 @@ const CreatePlaylist = (props: any) => {
   const options = getLanguageOptions();
 
   const handleCreatePlaylist = async () => {
-    console.log("create playlist");
     const code = await getNanoIdOfSix();
-    console.log("code", code);
     const { error, data } = await supabase
-      .from("playlists")
+      .from("playlist")
       .insert({ name: playlistName, language1, language2, code });
     if (error) {
       console.error("error", error);

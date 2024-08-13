@@ -1,6 +1,6 @@
 import { useNavigation } from "@react-navigation/native";
 import WrapperContainer from "../../components/WrapperContainer";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { TextInput, Text, View } from "react-native";
 import ISO6391 from "iso-639-1";
 import RNPickerSelect from "react-native-picker-select";
@@ -13,7 +13,7 @@ const CreatePlaylist = (props: any) => {
   const [playlistName, setPlaylistName] = useState("");
   const [language1, setLanguage1] = useState("");
   const [language2, setLanguage2] = useState("");
-
+  const [code, setCode] = useState("");
   const getLanguageOptions = () => {
     return ISO6391.getAllCodes().map((code) => ({
       label: ISO6391.getName(code),
@@ -23,14 +23,22 @@ const CreatePlaylist = (props: any) => {
   const options = getLanguageOptions();
 
   const handleCreatePlaylist = async () => {
+    if (playlistName === "" || language1 === "" || language2 === "") {
+      return;
+    }
     const code = await getNanoIdOfSix();
+    setCode(code);
+
     const { error, data } = await supabase
       .from("playlist")
-      .insert({ name: playlistName, language1, language2, code });
+      .insert({ name: playlistName, language1, language2, code })
+      .select("*");
     if (error) {
       console.error("error", error);
     }
-    console.log("data", data);
+    if (data) {
+      return data[0].id;
+    }
   };
 
   return (
@@ -76,12 +84,20 @@ const CreatePlaylist = (props: any) => {
             secondary
             onPress={() => {
               handleCreatePlaylist();
+              navigation.navigate("PlaylistList");
             }}
           />
           <Button
             text="Add words"
-            onPress={() => {
-              console.log("add words");
+            onPress={async () => {
+              const playListId = await handleCreatePlaylist();
+              navigation.navigate("AddWord", {
+                playlistName,
+                language1,
+                language2,
+                code: code,
+                playlistId: playListId,
+              });
             }}
           />
         </View>

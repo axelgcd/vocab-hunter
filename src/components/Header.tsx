@@ -22,10 +22,12 @@ const Header = (props: {
           </Pressable>
         )}
       </View>
-      <Text className="text-xl font-medium">{props.title}</Text>
-      {props.secondTitle && (
-        <Text className="text-lg">{props.secondTitle}</Text>
-      )}
+      <View className="flex flex-col items-center">
+        <Text className="text-xl font-medium">{props.title}</Text>
+        {props.secondTitle && (
+          <Text className="text-xs">{props.secondTitle}</Text>
+        )}
+      </View>
       <View className="w-8">
         <View className="rounded-full border w-8 h-8 flex flex-row justify-center items-center">
           <Text className="text-lg">A</Text>

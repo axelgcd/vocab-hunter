@@ -7,6 +7,7 @@ module.exports = {
       secondary: "#94A3B8",
       borderPrimary: "#D4D4D4",
       white: "#FFFFFF",
+      red: "#B91C1C",
     },
     extend: {},
   },

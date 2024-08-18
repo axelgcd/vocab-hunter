@@ -86,6 +86,9 @@ const CreatePlaylist = (props: any) => {
               handleCreatePlaylist();
               navigation.navigate("PlaylistList");
             }}
+            disabled={
+              playlistName === "" || language1 === "" || language2 === ""
+            }
           />
           <Button
             text="Add words"
@@ -99,6 +102,9 @@ const CreatePlaylist = (props: any) => {
                 playlistId: playListId,
               });
             }}
+            disabled={
+              playlistName === "" || language1 === "" || language2 === ""
+            }
           />
         </View>
       </View>

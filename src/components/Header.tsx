@@ -1,4 +1,4 @@
-import { Text, View, SafeAreaView, Pressable } from "react-native";
+import { Text, View, Pressable } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 

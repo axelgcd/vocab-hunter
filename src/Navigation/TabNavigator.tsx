@@ -3,6 +3,7 @@ import { FontAwesome5 } from "@expo/vector-icons";
 import { AntDesign } from "@expo/vector-icons";
 import ClassroomsStack from "./ClassroomsStack";
 import PlaylistsStack from "./PlaylistsStack";
+import New from "../screens/New/New";
 const Tab = createBottomTabNavigator();
 
 function MyTabs() {
@@ -16,7 +17,7 @@ function MyTabs() {
       }}
       initialRouteName="Playlists"
     >
-      <Tab.Screen
+      {/* <Tab.Screen
         name="Classrooms"
         component={ClassroomsStack}
         options={{
@@ -25,7 +26,7 @@ function MyTabs() {
             <FontAwesome5 name="users" color={color} size={size} />
           ),
         }}
-      />
+      /> */}
       <Tab.Screen
         name="Playlists"
         component={PlaylistsStack}
@@ -38,9 +39,9 @@ function MyTabs() {
       />
       <Tab.Screen
         name="NewChoice"
-        component={ClassroomsStack}
+        component={New}
         options={{
-          tabBarLabel: "Create",
+          tabBarLabel: "New",
           tabBarIcon: ({ color, size }) => (
             <AntDesign name="pluscircle" color={color} size={size} />
           ),

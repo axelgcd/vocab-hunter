@@ -8,7 +8,7 @@ const SearchBar = (props: { search: string; setSearch: (e: any) => void }) => {
         <TextInput
           value={props.search}
           className="w-28"
-          placeholder="Search"
+          placeholder="Code or name"
           onChange={(e) => {
             props.setSearch(e.nativeEvent.text);
           }}

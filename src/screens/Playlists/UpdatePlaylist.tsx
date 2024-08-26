@@ -7,6 +7,7 @@ import Button from "../../components/Button";
 import { supabase } from "../../lib/supabase";
 import RNPickerSelect from "react-native-picker-select";
 import { Ionicons } from "@expo/vector-icons";
+import { useToast } from "react-native-toast-notifications";
 
 const UpdatePlaylist = (props: any) => {
   const navigation: any = useNavigation();
@@ -24,6 +25,8 @@ const UpdatePlaylist = (props: any) => {
       value: code,
     }));
   };
+  const toast = useToast();
+
   const options = getLanguageOptions();
 
   const updatePlaylist = async () => {
@@ -33,6 +36,12 @@ const UpdatePlaylist = (props: any) => {
       .eq("id", playlistId);
     if (error) {
       console.error("error", error);
+    } else {
+      toast.show("Playlist updated successfully", {
+        placement: "top",
+        type: "success",
+        style: { opacity: 100 },
+      });
     }
   };
 

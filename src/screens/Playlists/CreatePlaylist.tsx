@@ -1,6 +1,6 @@
 import { useNavigation } from "@react-navigation/native";
 import WrapperContainer from "../../components/WrapperContainer";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { TextInput, Text, View } from "react-native";
 import ISO6391 from "iso-639-1";
 import RNPickerSelect from "react-native-picker-select";
@@ -21,6 +21,14 @@ const CreatePlaylist = (props: any) => {
     }));
   };
   const options = getLanguageOptions();
+  const [user, setUser] = useState<any>(null);
+
+  const fetchUser = async () => {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    setUser(user);
+  };
 
   const handleCreatePlaylist = async () => {
     if (playlistName === "" || language1 === "" || language2 === "") {
@@ -31,7 +39,13 @@ const CreatePlaylist = (props: any) => {
 
     const { error, data } = await supabase
       .from("playlist")
-      .insert({ name: playlistName, language1, language2, code })
+      .insert({
+        name: playlistName,
+        language1,
+        language2,
+        code,
+        user_id: user.id,
+      })
       .select("*");
     if (error) {
       console.error("error", error);
@@ -40,6 +54,10 @@ const CreatePlaylist = (props: any) => {
       return data[0].id;
     }
   };
+
+  useEffect(() => {
+    fetchUser();
+  }, []);
 
   return (
     <WrapperContainer title={"New Playlist"} goBack>

@@ -1,5 +1,7 @@
 import { Text, View, Pressable } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import { Feather } from "@expo/vector-icons";
+
 import { useNavigation } from "@react-navigation/native";
 
 const Header = (props: {
@@ -7,8 +9,9 @@ const Header = (props: {
   secondTitle?: string;
   goBack?: boolean;
 }) => {
-  const navigation = useNavigation();
+  const navigation: any = useNavigation();
   const goBack = props.goBack || false;
+
   return (
     <View className="relative flex flex-row w-full justify-between items-center py-4">
       <View className="w-8">
@@ -28,11 +31,14 @@ const Header = (props: {
           <Text className="text-xs">{props.secondTitle}</Text>
         )}
       </View>
-      <View className="w-8">
-        <View className="rounded-full border w-8 h-8 flex flex-row justify-center items-center">
-          <Text className="text-lg">A</Text>
-        </View>
-      </View>
+      <Pressable
+        className="p-1 rounded-full border"
+        onPress={() => {
+          navigation.navigate("Account" as never);
+        }}
+      >
+        <Feather name="user" color={"000"} size={20} />
+      </Pressable>
     </View>
   );
 };

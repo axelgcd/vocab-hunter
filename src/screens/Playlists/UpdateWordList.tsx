@@ -22,6 +22,7 @@ const UpdateWordList = (props: any) => {
   const playlistId = props.route.params.playlistId;
   const language1 = props.route.params.language1;
   const language2 = props.route.params.language2;
+  const isOwner = props.route.params.isOwner;
   const [wordList, setWordList] = useState([]);
   const [selectedWords, setSelectedWords] = useState([]);
   const isFocused = useIsFocused();
@@ -79,15 +80,17 @@ const UpdateWordList = (props: any) => {
         <View className="flex flex-col justify-between min-h-screen pb-36">
           <View>
             <View className="flex flex-row justify-end mb-4 mt-4">
-              <Pressable
-                onPress={() => {
-                  handleDeleteWords();
-                }}
-                disabled={selectedWords.length === 0}
-                className={selectedWords.length === 0 ? "opacity-50" : ""}
-              >
-                <Ionicons name="trash-outline" color={"#B91C1C"} size={25} />
-              </Pressable>
+              {isOwner && (
+                <Pressable
+                  onPress={() => {
+                    handleDeleteWords();
+                  }}
+                  disabled={selectedWords.length === 0}
+                  className={selectedWords.length === 0 ? "opacity-50" : ""}
+                >
+                  <Ionicons name="trash-outline" color={"#B91C1C"} size={25} />
+                </Pressable>
+              )}
             </View>
             <View className="flex flex-row mb-10 items-center space-x-4">
               <Text>Word number: {wordList.length} </Text>
@@ -117,7 +120,7 @@ const UpdateWordList = (props: any) => {
                 >
                   <View
                     key={index}
-                    className="flex flex-col items-start space-y-2 w-2/3"
+                    className="flex flex-col items-start space-y-2 w-2/3 mb-2"
                   >
                     <Text>{capitalizeFirstLetter(word.word)}</Text>
                     <View className="flex flex-row w-full flex-wrap">
@@ -133,28 +136,30 @@ const UpdateWordList = (props: any) => {
                       )}
                     </View>
                   </View>
-                  <View className="flex flex-row items-center">
-                    <Pressable
-                      onPress={() => {
-                        navigation.navigate("AddWord", {
-                          playlistName,
-                          language1,
-                          language2,
-                          code: playlistCode,
-                          playlistId: playlistId,
-                          wordId: word.id,
-                        });
-                      }}
-                    >
-                      <Ionicons name="pencil" color={"#047857"} size={25} />
-                    </Pressable>
+                  {isOwner && (
+                    <View className="flex flex-row items-center">
+                      <Pressable
+                        onPress={() => {
+                          navigation.navigate("AddWord", {
+                            playlistName,
+                            language1,
+                            language2,
+                            code: playlistCode,
+                            playlistId: playlistId,
+                            wordId: word.id,
+                          });
+                        }}
+                      >
+                        <Ionicons name="pencil" color={"#047857"} size={25} />
+                      </Pressable>
 
-                    <CheckBox
-                      checked={selectedWords.includes(word.id)}
-                      checkedColor="#047857"
-                      onPress={() => handleItemPress(word.id)}
-                    />
-                  </View>
+                      <CheckBox
+                        checked={selectedWords.includes(word.id)}
+                        checkedColor="#047857"
+                        onPress={() => handleItemPress(word.id)}
+                      />
+                    </View>
+                  )}
                 </Pressable>
               );
             })}

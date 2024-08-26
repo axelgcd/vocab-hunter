@@ -107,7 +107,7 @@ const AddWord = (props: any) => {
       });
       totalError = true;
     } else {
-      toast.show("Word updated successfuly", {
+      toast.show("Word updated successfully", {
         placement: "top",
         type: "success",
         style: { opacity: 100 },
@@ -139,7 +139,7 @@ const AddWord = (props: any) => {
     }
     if (data) {
       createTrads(data);
-      toast.show("Word saved successfuly", {
+      toast.show("Word saved successfully", {
         placement: "top",
         type: "success",
         style: { opacity: 100 },

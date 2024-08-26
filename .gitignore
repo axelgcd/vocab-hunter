@@ -33,3 +33,6 @@ yarn-error.*
 .env
 # typescript
 *.tsbuildinfo
+
+#build
+eas.json

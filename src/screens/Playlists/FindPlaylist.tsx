@@ -56,6 +56,17 @@ const FindPlaylist = (props: any) => {
     return data.length;
   };
 
+  const insertNewWords = async (playlistId: string, word: any) => {
+    const { error, data } = await supabase.from("word").insert({
+      playlist_id: playlistId,
+      word: word.word,
+      language: word.language,
+    });
+    if (error) {
+      console.error("error", error);
+    }
+  };
+
   const handleCopyWords = async (playlistId: string) => {
     const { data, error } = await supabase
       .from("word")
@@ -67,10 +78,7 @@ const FindPlaylist = (props: any) => {
     if (data && data.length > 0) {
       for (let i = 0; i < data.length; i++) {
         const word = data[i] as any;
-        const { error, data } = await supabase.from("word").insert({
-          playlist_id: playlistId,
-          word: word.word,
-        });
+        insertNewWords(playlistId, word);
       }
     }
   };

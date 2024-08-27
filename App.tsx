@@ -6,7 +6,7 @@ import MyTabs from "./src/Navigation/TabNavigator";
 import { ToastProvider } from "react-native-toast-notifications";
 import { supabase } from "./src/lib/supabase";
 import { Session } from "@supabase/supabase-js";
-import Auth from "./src/screens/auth/Auth";
+import Auth from "./src/screens/Auth/Auth";
 
 export default function App() {
   const [session, setSession] = useState<Session | null>(null);

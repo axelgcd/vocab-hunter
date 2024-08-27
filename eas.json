@@ -10,7 +10,18 @@
     "preview": {
       "distribution": "internal"
     },
-    "production": {}
+    "production": {
+      "env": {
+        "SUPABASE_URL": "https://bpjhtugqdjlkolsxlkuo.supabase.co",
+        "SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJwamh0dWdxZGpsa29sc3hsa3VvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MjI0ODcxMDksImV4cCI6MjAzODA2MzEwOX0.bxNwMhETb_KVeoIzRqpyCIa1lwdAK4-NWjAWV4MpBrU"
+      }
+    },
+    "test": {
+      "env": {
+        "SUPABASE_URL": "https://bpjhtugqdjlkolsxlkuo.supabase.co",
+        "SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJwamh0dWdxZGpsa29sc3hsa3VvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MjI0ODcxMDksImV4cCI6MjAzODA2MzEwOX0.bxNwMhETb_KVeoIzRqpyCIa1lwdAK4-NWjAWV4MpBrU"
+      }
+    }
   },
   "submit": {
     "production": {}

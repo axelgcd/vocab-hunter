@@ -6,7 +6,7 @@ import QuizzOptions from "../screens/Quizz/QuizzOptions";
 import Quizz from "../screens/Quizz/Quizz";
 import UpdatePlaylist from "../screens/Playlists/UpdatePlaylist";
 import UpdateWordList from "../screens/Playlists/UpdateWordList";
-import Account from "../screens/auth/Account";
+import Account from "../screens/Auth/Account";
 import FindPlaylist from "../screens/Playlists/FindPlaylist";
 const Stack = createStackNavigator();
 

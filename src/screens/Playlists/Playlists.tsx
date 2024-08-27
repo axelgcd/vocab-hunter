@@ -116,7 +116,6 @@ const Playlists = (props: any) => {
   }, []);
 
   useEffect(() => {
-    console.log("search", search);
     if (isFocused) {
       fetchPlaylists();
     }

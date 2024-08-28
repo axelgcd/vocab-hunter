@@ -25,14 +25,14 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     },
     ios: {
       supportsTablet: true,
-      bundleIdentifier: "com.vocabhunter",
+      bundleIdentifier: "com.axel_gcd.vocabhunter",
       config: {
         usesNonExemptEncryption: false,
       },
       buildNumber: String(version.buildNumber),
     },
     android: {
-      package: "com.vocabhunter",
+      package: "com.axel_gcd.vocabhunter",
       adaptiveIcon: {
         foregroundImage: "./assets/adaptive-icon.png",
         backgroundColor: "#047857",

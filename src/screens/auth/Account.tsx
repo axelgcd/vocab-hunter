@@ -6,10 +6,11 @@ import WrapperContainer from "../../components/WrapperContainer";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { Feather } from "@expo/vector-icons";
 import * as Application from "expo-application";
+import { useNavigation } from "@react-navigation/native";
 
 export default function Account() {
   const [session, setSession] = useState<Session | null>(null);
-
+  const navigation: any = useNavigation();
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session);
@@ -53,6 +54,21 @@ export default function Account() {
           <View className="flex flex-row space-x-4">
             <Feather name="alert-triangle" color={"000"} size={22} />
             <Text>Notify a bug</Text>
+          </View>
+          <Feather name="chevron-right" color={"000"} size={22} />
+        </Pressable>
+
+        <Pressable
+          className="flex flex-row justify-between items-center border-b border-b-borderPrimary px-2 py-2 mt-4"
+          onPress={() => navigation.navigate("ToU")}
+        >
+          <View className="flex flex-row space-x-4">
+            <MaterialCommunityIcons
+              name="information-outline"
+              color={"000"}
+              size={22}
+            />
+            <Text>Term of use</Text>
           </View>
           <Feather name="chevron-right" color={"000"} size={22} />
         </Pressable>

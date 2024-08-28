@@ -5,9 +5,8 @@ import { CGUS_AND_PRIVACY_POLICY__TEXT_EN } from "../../refs/urls";
 
 export default function ToU() {
   return (
-    <WrapperContainer title="Terme of Use" goBack>
-      <View className="mt-8">
-        https://expo.dev/artifacts/eas/vZwgPvYQcSunSPTLXQPuC2.aabver
+    <WrapperContainer title="Term of Use" goBack>
+      <View className="mt-4 flex flex-shrink h-full w-full">
         <WebView
           originWhitelist={["*"]}
           source={{

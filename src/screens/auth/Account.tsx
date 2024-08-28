@@ -5,9 +5,8 @@ import { Session } from "@supabase/supabase-js";
 import WrapperContainer from "../../components/WrapperContainer";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { Feather } from "@expo/vector-icons";
-import * as Application from "expo-application";
 import { useNavigation } from "@react-navigation/native";
-
+import { buildName } from "../../../app.versions.json";
 export default function Account() {
   const [session, setSession] = useState<Session | null>(null);
   const navigation: any = useNavigation();
@@ -16,6 +15,30 @@ export default function Account() {
       setSession(session);
     });
   }, []);
+
+  const deleteUserAccount = async () => {
+    console.log("Deleting user account...");
+    const response = await fetch(
+      "https://bpjhtugqdjlkolsxlkuo.supabase.co/functions/v1/delete_user_account",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session.access_token}`, // if required
+        },
+        body: JSON.stringify({ id: session?.user.id }),
+      }
+    );
+    console.log("response", response);
+
+    const result = await response.text();
+    console.log("result", result);
+    if (response.ok) {
+      console.log("User account deleted successfully.");
+    } else {
+      console.error("Error:", result);
+    }
+  };
 
   return (
     <WrapperContainer title="Account" goBack>
@@ -83,9 +106,22 @@ export default function Account() {
           </View>
           <Feather name="chevron-right" color={"000"} size={22} />
         </Pressable>
+        <Pressable
+          className="flex flex-row justify-between items-center border-b border-b-borderPrimary px-2 py-2 mt-4"
+          onPress={async () => {
+            await deleteUserAccount();
+            //supabase.auth.signOut();
+          }}
+        >
+          <View className="flex flex-row space-x-4">
+            <MaterialCommunityIcons name="logout" color={"000"} size={22} />
+            <Text>Delete account</Text>
+          </View>
+          <Feather name="chevron-right" color={"000"} size={22} />
+        </Pressable>
 
         <Text className="text-center mt-8 text-secondary">
-          Version {Application.nativeApplicationVersion}
+          Version {buildName}
         </Text>
       </View>
     </WrapperContainer>

@@ -8,6 +8,7 @@ import UpdatePlaylist from "../screens/Playlists/UpdatePlaylist";
 import UpdateWordList from "../screens/Playlists/UpdateWordList";
 import Account from "../screens/Auth/Account";
 import FindPlaylist from "../screens/Playlists/FindPlaylist";
+import ToU from "../screens/Auth/ToU";
 const Stack = createStackNavigator();
 
 function PlaylistsStack() {
@@ -21,6 +22,7 @@ function PlaylistsStack() {
       <Stack.Screen name="UpdatePlaylist" component={UpdatePlaylist} />
       <Stack.Screen name="UpdateWordList" component={UpdateWordList} />
       <Stack.Screen name="Account" component={Account} />
+      <Stack.Screen name="ToU" component={ToU} />
       <Stack.Screen name="FindPlaylist" component={FindPlaylist} />
     </Stack.Navigator>
   );

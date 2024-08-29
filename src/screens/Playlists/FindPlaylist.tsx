@@ -94,7 +94,6 @@ const FindPlaylist = (props: any) => {
         }
       }
     }
-    return "";
   };
 
   const insertNewWords = async (playlistId: string, word: any) => {

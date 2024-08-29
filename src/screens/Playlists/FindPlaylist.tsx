@@ -56,14 +56,60 @@ const FindPlaylist = (props: any) => {
     return data.length;
   };
 
-  const insertNewWords = async (playlistId: string, word: any) => {
-    const { error, data } = await supabase.from("word").insert({
-      playlist_id: playlistId,
-      word: word.word,
-      language: word.language,
-    });
+  const linkTrads = async (
+    wordId: string,
+    newWordId: string,
+    newPlaylistId: string
+  ) => {
+    const { data, error } = await supabase
+      .from("translation")
+      .select("word2(*)")
+      .eq("word1", wordId);
     if (error) {
       console.error("error", error);
+    }
+    if (data && data.length > 0) {
+      for (let i = 0; i < data.length; i++) {
+        const trad = data[i].word2 as any;
+        const { data: wordInsertedData, error: wordInsertedError } =
+          await supabase
+            .from("word")
+            .insert({
+              playlist_id: newPlaylistId,
+              word: trad.word,
+              language: trad.language,
+            })
+            .select("*");
+        if (wordInsertedError) {
+        } else if (wordInsertedData && wordInsertedData.length > 0) {
+          const { data: insertData, error: insertError } = await supabase
+            .from("translation")
+            .insert({
+              word1: newWordId,
+              word2: wordInsertedData[0].id,
+            });
+          if (insertError) {
+            console.error("error", insertError);
+          }
+        }
+      }
+    }
+    return "";
+  };
+
+  const insertNewWords = async (playlistId: string, word: any) => {
+    const { error, data } = await supabase
+      .from("word")
+      .insert({
+        playlist_id: playlistId,
+        word: word.word,
+        language: word.language,
+      })
+      .select("*");
+    if (error) {
+      console.error("error", error);
+    } else if (data && data.length > 0) {
+      await linkTrads(word.id, data[0].id, playlistId);
     }
   };
 
@@ -71,7 +117,8 @@ const FindPlaylist = (props: any) => {
     const { data, error } = await supabase
       .from("word")
       .select("*")
-      .eq("playlist_id", foundPlaylist.id);
+      .eq("playlist_id", foundPlaylist.id)
+      .eq("language", foundPlaylist.language1);
     if (error) {
       console.error("error", error);
     }

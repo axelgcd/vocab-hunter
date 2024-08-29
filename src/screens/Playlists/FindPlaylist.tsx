@@ -66,7 +66,6 @@ const FindPlaylist = (props: any) => {
       .select("word2(*)")
       .eq("word1", wordId);
     if (error) {
-      console.error("error", error);
     }
     if (data && data.length > 0) {
       for (let i = 0; i < data.length; i++) {
@@ -81,6 +80,7 @@ const FindPlaylist = (props: any) => {
             })
             .select("*");
         if (wordInsertedError) {
+          console.error("error", wordInsertedError);
         } else if (wordInsertedData && wordInsertedData.length > 0) {
           const { data: insertData, error: insertError } = await supabase
             .from("translation")

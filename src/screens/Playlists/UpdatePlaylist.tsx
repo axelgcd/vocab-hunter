@@ -115,6 +115,7 @@ const UpdatePlaylist = (props: any) => {
                   playlistId,
                   language1,
                   language2,
+                  isOwner: true,
                 });
               }}
             />

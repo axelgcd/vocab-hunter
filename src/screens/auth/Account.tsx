@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
 import { supabase } from "../../lib/supabase";
-import { View, Text, Pressable, Linking } from "react-native";
+import { View, Text, Pressable, Linking, Alert } from "react-native";
 import { Session } from "@supabase/supabase-js";
 import WrapperContainer from "../../components/WrapperContainer";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { Feather } from "@expo/vector-icons";
+import { AntDesign } from "@expo/vector-icons";
+
 import { useNavigation } from "@react-navigation/native";
 import { buildName } from "../../../app.versions.json";
 export default function Account() {
@@ -17,7 +19,6 @@ export default function Account() {
   }, []);
 
   const deleteUserAccount = async () => {
-    console.log("Deleting user account...");
     const response = await fetch(
       "https://bpjhtugqdjlkolsxlkuo.supabase.co/functions/v1/delete_user_account",
       {
@@ -26,13 +27,11 @@ export default function Account() {
           "Content-Type": "application/json",
           Authorization: `Bearer ${session.access_token}`, // if required
         },
-        body: JSON.stringify({ id: session?.user.id }),
+        body: JSON.stringify({ user_id: session?.user.id }),
       }
     );
-    console.log("response", response);
 
     const result = await response.text();
-    console.log("result", result);
     if (response.ok) {
       console.log("User account deleted successfully.");
     } else {
@@ -109,12 +108,23 @@ export default function Account() {
         <Pressable
           className="flex flex-row justify-between items-center border-b border-b-borderPrimary px-2 py-2 mt-4"
           onPress={async () => {
-            await deleteUserAccount();
-            //supabase.auth.signOut();
+            Alert.alert("This action is irreversible", "Are you sure?", [
+              {
+                text: "Cancel",
+                style: "cancel",
+              },
+              {
+                text: "OK",
+                onPress: async () => {
+                  await deleteUserAccount();
+                  supabase.auth.signOut();
+                },
+              },
+            ]);
           }}
         >
           <View className="flex flex-row space-x-4">
-            <MaterialCommunityIcons name="logout" color={"000"} size={22} />
+            <AntDesign name="deleteuser" color={"000"} size={22} />
             <Text>Delete account</Text>
           </View>
           <Feather name="chevron-right" color={"000"} size={22} />

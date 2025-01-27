@@ -12,6 +12,10 @@
 1. No real backend yet (to lazy to set a free tier aws server for now lol)
 2. We use supabase from front end for all the CRUD (Create, Read, Update, Delete) operations. 
 3. Supabase is an open source Firebase alternative, operates postgresSql DB, auth service storage and instant API.
+4. Each tab of the bottom navbar is a stack, add the new screen to the intended tab in src/navigation 
+5. Each screen is a new file, screens are grouped by feature, create the new screen in the correct folder at src/screens
+6. If an object inside a screen is to be reused or quite big save it as a component and import it in the page that needs it
+7. Use tailwind classes for styles 
 
 ## Project management 
 1. Kanban and backlog on Notion: https://www.notion.so/0314922b7276406eaeeb298fc4614e49?v=63e579ddc15a4f71b987b9fc5fa38c6a&pvs=4

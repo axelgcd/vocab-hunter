@@ -8,6 +8,8 @@
 2. run "expo start"
 3. scan qr code with expo go app (phone might have to be cable connected if not on the same wifi)
 
+read expo doc if any issues
+
 ## Project structure:
 1. No real backend yet (to lazy to set a free tier aws server for now lol)
 2. We use supabase from front end for all the CRUD (Create, Read, Update, Delete) operations. 

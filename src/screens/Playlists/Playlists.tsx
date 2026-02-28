@@ -107,7 +107,7 @@ const Playlists = (props: any) => {
       playlistId: playlist.id,
       language1: playlist.language1,
       language2: playlist.language2,
-      isOwner: !playListFollowedRef.current.includes(playlist.id),
+      isOwner: true,
     });
   };
 

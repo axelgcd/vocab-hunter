@@ -7,6 +7,7 @@ import PlaylistCard from "../../components/PlaylistCard";
 import { ScrollView, View } from "react-native";
 import AddCard from "../../components/AddCard";
 import { supabase } from "../../lib/supabase";
+import React from "react";
 
 const Playlists = (props: any) => {
   const navigation: any = useNavigation();

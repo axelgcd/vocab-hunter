@@ -7,6 +7,7 @@ import PlaylistCard from "../../components/PlaylistCard";
 import { ScrollView, View } from "react-native";
 import AddCard from "../../components/AddCard";
 import { supabase } from "../../lib/supabase";
+import React from "react";
 
 const Playlists = (props: any) => {
   const navigation: any = useNavigation();
@@ -107,7 +108,7 @@ const Playlists = (props: any) => {
       playlistId: playlist.id,
       language1: playlist.language1,
       language2: playlist.language2,
-      isOwner: !playListFollowedRef.current.includes(playlist.id),
+      isOwner: true,
     });
   };
 

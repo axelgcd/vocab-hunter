@@ -16,6 +16,7 @@ const QuizzOptions = (props: any) => {
   const playlistId = props.route.params.playlistId;
   const [languageToFind, setLanguageToFind] = useState("");
   const [quizzDuration, setQuizzDuration] = useState(0);
+  const [isShuffled, setIsShuffled] = useState(false);
 
   const languagesOptions = [
     { label: ISO6391.getName(language1), value: language1 },
@@ -62,6 +63,26 @@ const QuizzOptions = (props: any) => {
                 }}
               />
             </View>
+            <Text>Shuffle playlist ?</Text>
+            <View className="flex flex-row justify-start items-center gap-4 mt-0.5">
+              <Pressable
+                onPress={() => setIsShuffled(true)}
+                className={`${
+                  isShuffled ? "bg-primary" : "bg-borderPrimary"
+                } rounded-lg p-2`}
+              >
+                <Text className="text-white">Yes</Text>
+              </Pressable>
+
+              <Pressable
+                onPress={() => setIsShuffled(false)}
+                className={`${
+                  isShuffled ? "bg-borderPrimary" : "bg-primary"
+                } rounded-lg p-2`}
+              >
+                <Text className="text-white">No</Text>
+              </Pressable>
+            </View>
           </View>
 
           <Button
@@ -75,6 +96,7 @@ const QuizzOptions = (props: any) => {
                 quizzDuration: quizzDuration,
                 playlistId: playlistId,
                 playlistName: playlistName,
+                isShuffled: isShuffled,
               });
             }}
             disabled={languageToFind === "" || quizzDuration === 0}

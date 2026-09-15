@@ -797,7 +797,7 @@ git commit -m "feat: ImportWords screen (pick images, extract, review, save)"
 
 Mockups: `docs/design/import-words-from-images/CreatePlaylist.dc.html`, `UpdateWordList.dc.html`.
 
-- [ ] **Step 1: Replace the two-button row in `CreatePlaylist.tsx`**
+- [x] **Step 1: Replace the two-button row in `CreatePlaylist.tsx`**
 
 Replace the whole `<View className="flex flex-row justify-around">…</View>` block (lines 99–128) with a vertical stack of three full-width buttons. Keep `disabled` identical to today:
 
@@ -854,7 +854,7 @@ Replace the whole `<View className="flex flex-row justify-around">…</View>` bl
 
 Known quirk kept as-is: `code` is set with `setCode` inside `handleCreatePlaylist` and read in the same tick, so the header on the next screen may show an empty code — this is pre-existing behaviour of the `Add words` button and out of scope.
 
-- [ ] **Step 2: Add the `Import from images` pill in `UpdateWordList.tsx`**
+- [x] **Step 2: Add the `Import from images` pill in `UpdateWordList.tsx`**
 
 Directly after the existing `Add` `TouchableOpacity` (ends at line 110), inside the same `flex flex-row mb-10 items-center space-x-4` row, add:
 
@@ -875,7 +875,7 @@ Directly after the existing `Add` `TouchableOpacity` (ends at line 110), inside 
               </TouchableOpacity>
 ```
 
-- [ ] **Step 3: Verify types**
+- [x] **Step 3: Verify types**
 
 ```bash
 npx tsc --noEmit
@@ -889,7 +889,7 @@ Expected: no output.
 - New playlist → the three stacked buttons render; `Add words from images` opens `ImportWords` with the playlist name in the header; `Add words manually` still opens `AddWord`; `Create Empty` still returns to the list.
 - Open an existing playlist's word list → the `Import from images` pill sits next to `Add`; tapping it opens `ImportWords`; after saving, the word list shows the new words (the list refetches on focus).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/screens/Playlists/CreatePlaylist.tsx src/screens/Playlists/UpdateWordList.tsx

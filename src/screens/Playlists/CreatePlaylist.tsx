@@ -96,20 +96,27 @@ const CreatePlaylist = (props: any) => {
           </View>
         </View>
 
-        <View className="flex flex-row justify-around">
+        <View className="flex flex-col space-y-4">
           <Button
-            text="Create Empty"
-            secondary
-            onPress={() => {
-              handleCreatePlaylist();
-              navigation.navigate("PlaylistList");
+            text="Add words from images"
+            big
+            onPress={async () => {
+              const playListId = await handleCreatePlaylist();
+              navigation.navigate("ImportWords", {
+                playlistName,
+                language1,
+                language2,
+                code: code,
+                playlistId: playListId,
+              });
             }}
             disabled={
               playlistName === "" || language1 === "" || language2 === ""
             }
           />
           <Button
-            text="Add words"
+            text="Add words manually"
+            big
             onPress={async () => {
               const playListId = await handleCreatePlaylist();
               navigation.navigate("AddWord", {
@@ -119,6 +126,18 @@ const CreatePlaylist = (props: any) => {
                 code: code,
                 playlistId: playListId,
               });
+            }}
+            disabled={
+              playlistName === "" || language1 === "" || language2 === ""
+            }
+          />
+          <Button
+            text="Create Empty"
+            big
+            secondary
+            onPress={() => {
+              handleCreatePlaylist();
+              navigation.navigate("PlaylistList");
             }}
             disabled={
               playlistName === "" || language1 === "" || language2 === ""

@@ -904,7 +904,7 @@ git commit -m "feat: add 'from images' entry points to playlist creation and wor
 - Modify: `CLAUDE.md` (Commands / Architecture sections)
 - Modify: `README.md` (Prerequisites)
 
-- [ ] **Step 1: Document the new env var and module**
+- [x] **Step 1: Document the new env var and module**
 
 In `CLAUDE.md`, change the Environment line to list all three vars:
 

@@ -342,7 +342,7 @@ git commit -m "feat: extract vocabulary entries from an image via OpenRouter"
 
 Data model reminder (see `CLAUDE.md`): `word { id, word, language, playlist_id }`; `translation { word1 → word.id, word2 → word.id }`. `AddWord.tsx` inserts the source word and its translations as `word` rows then one `translation` row per pair; this does the same for many entries in three requests.
 
-- [ ] **Step 1: Write the module**
+- [x] **Step 1: Write the module**
 
 ```ts
 import { supabase } from "./supabase";
@@ -408,7 +408,7 @@ export const insertWordEntries = async (
 };
 ```
 
-- [ ] **Step 2: Verify**
+- [x] **Step 2: Verify**
 
 ```bash
 npx tsc --noEmit
@@ -416,7 +416,7 @@ npx tsc --noEmit
 
 Expected: no output.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/lib/words.ts

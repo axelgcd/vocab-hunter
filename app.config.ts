@@ -40,6 +40,17 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       versionCode: version.buildNumber,
       softwareKeyboardLayoutMode: "pan",
     },
+    plugins: [
+      [
+        "expo-image-picker",
+        {
+          photosPermission:
+            "VocabHunter needs access to your photos to import words from pictures of a vocabulary list.",
+          cameraPermission:
+            "VocabHunter needs the camera to photograph a vocabulary list.",
+        },
+      ],
+    ],
 
     extra: {
       SUPABASE_URL: process.env.SUPABASE_URL,

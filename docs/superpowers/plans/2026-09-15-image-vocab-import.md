@@ -36,13 +36,13 @@
 **Interfaces:**
 - Produces: `OPENROUTER_API_KEY` importable from `@env`; `expo-image-picker` and `expo-image-manipulator` installed; camera/photo permission strings configured.
 
-- [ ] **Step 1: Create the feature branch**
+- [x] **Step 1: Create the feature branch**
 
 ```bash
 git checkout -b feat--import-words-from-images
 ```
 
-- [ ] **Step 2: Install the two Expo packages**
+- [x] **Step 2: Install the two Expo packages**
 
 ```bash
 npx expo install expo-image-picker expo-image-manipulator
@@ -50,7 +50,7 @@ npx expo install expo-image-picker expo-image-manipulator
 
 Expected: `package.json` gains `"expo-image-picker": "~15.0.7"` and `"expo-image-manipulator": "~12.0.5"` (patch numbers may differ; majors must be 15 and 12).
 
-- [ ] **Step 3: Register the image-picker plugin in `app.config.ts`**
+- [x] **Step 3: Register the image-picker plugin in `app.config.ts`**
 
 Add a `plugins` key at the same level as `extra` (after the `android` block):
 
@@ -68,7 +68,7 @@ Add a `plugins` key at the same level as `extra` (after the `android` block):
     ],
 ```
 
-- [ ] **Step 4: Declare the env var in `env.d.ts`**
+- [x] **Step 4: Declare the env var in `env.d.ts`**
 
 Replace the file content with:
 
@@ -93,7 +93,7 @@ OPENROUTER_API_KEY=sk-or-...
 
 Append to your local `.env` (git-ignored) a line `OPENROUTER_API_KEY=<your key>`. `react-native-dotenv` caches values: after editing `.env`, restart Metro with `npx expo start --go --clear`.
 
-- [ ] **Step 6: Verify**
+- [x] **Step 6: Verify**
 
 ```bash
 npx tsc --noEmit
@@ -102,7 +102,7 @@ npx expo config --type public | grep -A3 expo-image-picker
 
 Expected: `tsc` prints nothing; the config output shows the plugin with both permission strings.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add package.json package-lock.json app.config.ts env.d.ts .env.example

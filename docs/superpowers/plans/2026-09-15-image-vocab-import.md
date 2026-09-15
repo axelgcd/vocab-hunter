@@ -124,7 +124,7 @@ git commit -m "chore: add image picker/manipulator and OpenRouter env for image 
   - `parseExtractionContent(content: string): ExtractedEntry[]` (exported for reuse/debugging; throws `VocabExtractionError("bad_response")`)
   - `extractVocabFromImage(image: { uri: string; width?: number }, language1: string, language2: string): Promise<ExtractedEntry[]>`
 
-- [ ] **Step 1: Write the module**
+- [x] **Step 1: Write the module**
 
 ```ts
 import * as ImageManipulator from "expo-image-manipulator";
@@ -314,7 +314,7 @@ export const extractVocabFromImage = async (
 };
 ```
 
-- [ ] **Step 2: Verify**
+- [x] **Step 2: Verify**
 
 ```bash
 npx tsc --noEmit
@@ -322,7 +322,7 @@ npx tsc --noEmit
 
 Expected: no output. (If `iso-639-1` or `@env` typings complain, check the import spellings match `src/screens/Playlists/AddWord.tsx` and `src/lib/supabase.ts`.)
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add src/lib/vocabExtraction.ts

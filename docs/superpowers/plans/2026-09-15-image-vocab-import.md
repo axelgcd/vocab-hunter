@@ -437,7 +437,7 @@ git commit -m "feat: bulk insert word entries with translation links"
 
 Mockups: `docs/design/import-words-from-images/ImportPick.dc.html`, `ImportSelected.dc.html`, `ImportExtracting.dc.html`, `Main.dc.html` (review), `ImportReviewError.dc.html`.
 
-- [ ] **Step 1: Write the screen**
+- [x] **Step 1: Write the screen**
 
 ```tsx
 import { useNavigation } from "@react-navigation/native";
@@ -746,7 +746,7 @@ Notes for the implementer:
 - Pressing the header back arrow on the Review step discards rows; that matches `AddWord`'s behaviour and is acceptable for this iteration.
 - On `"pick"` after a review, previously extracted rows are kept (`rows` is only appended), which is the "Add more images" path from the spec.
 
-- [ ] **Step 2: Register the route in `src/Navigation/PlaylistsStack.tsx`**
+- [x] **Step 2: Register the route in `src/Navigation/PlaylistsStack.tsx`**
 
 Add the import next to the other screen imports:
 
@@ -760,7 +760,7 @@ Add the screen after the `FindPlaylist` line:
       <Stack.Screen name="ImportWords" component={ImportWords} />
 ```
 
-- [ ] **Step 3: Verify types**
+- [x] **Step 3: Verify types**
 
 ```bash
 npx tsc --noEmit
@@ -777,7 +777,7 @@ Until Task 5 wires the buttons, navigate by hand: in `src/screens/Playlists/Crea
 
 Revert the temporary `"ImportWords"` change before committing (`git diff` must show no change in `CreatePlaylist.tsx`).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/screens/Playlists/ImportWords.tsx src/Navigation/PlaylistsStack.tsx

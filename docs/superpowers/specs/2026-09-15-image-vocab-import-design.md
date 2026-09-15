@@ -44,7 +44,7 @@ Wrapped in `WrapperContainer` (title = playlist name, secondTitle = code, `goBac
 
 1. **Pick** — `Take photo` and `Choose from gallery` buttons; thumbnail strip of selected images, each with a remove ×; `Extract words` button (disabled until ≥ 1 image).
 2. **Extracting** — spinner and "Reading image i / n…". Images processed sequentially; entries accumulate. A failed image shows a toast and processing continues.
-3. **Review** — one row per entry: `word` input (language1), `translations` input (language2, comma-separated), delete icon. `+ Add row` at the bottom. Footer: `Add more images` (back to Pick, keeps rows) and `Save N words` where N counts valid rows (non-empty word and ≥ 1 translation). On save success: success toast (same style as `AddWord`) and `navigation.navigate("PlaylistList")`.
+3. **Review** — one row per entry: `word` input (language1), `translations` input (language2, several translations separated by `;` — chosen over `,` so a translation containing a comma survives; the column header says so), delete icon. `+ Add row` at the bottom. Footer: `Add more images` (back to Pick, keeps rows) and `Save N words` where N counts valid rows (non-empty word and ≥ 1 translation). On save success: success toast (same style as `AddWord`) and `navigation.navigate("PlaylistList")`.
 
 Styling: NativeWind classes and the palette from `tailwind.config.js`, reusing `Button`.
 

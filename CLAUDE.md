@@ -4,13 +4,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-VocabHunter — an Expo (SDK 51) / React Native 0.74 vocabulary-learning app. Users create word "playlists" (word + translations in two languages), quiz themselves by typing the translation, and share playlists via a 6-char code. There is no custom backend: the app talks to Supabase (Postgres + Auth) directly from the client.
+VocabHunter — an Expo (SDK 57) / React Native 0.86 / React 19 vocabulary-learning app. Users create word "playlists" (word + translations in two languages), quiz themselves by typing the translation, and share playlists via a 6-char code. There is no custom backend: the app talks to Supabase (Postgres + Auth) directly from the client.
 
 ## Commands
 
 - `npm i` — install
 - `npm start` (= `expo start --go`) — dev server for Expo Go; `npm run android` / `npm run ios` / `npm run web` for a specific target
-- `npx tsc --noEmit` — type-check (no lint or test scripts exist; `prettier` 3.3.3 is the formatter; `supabase/functions` is excluded from tsc because it's Deno)
+- `npx tsc --noEmit` — type-check (no lint or test scripts exist; `prettier` 3.3.3 is the formatter). `tsconfig.json` keeps `strict: false` (the code predates strict mode) and excludes `supabase/functions` (Deno).
+- `npx expo install <pkg>` — always use this (not `npm install`) for Expo/RN packages so versions match the SDK; `npx expo install --check` and `npx expo-doctor` report drift. Since SDK 57 `@expo/vector-icons`, `babel-preset-expo`, `expo-splash-screen` and `prop-types` must be direct dependencies.
 - `npm run build-android` — EAS cloud build; `npm run build-local` — local Android build
 - `npm run update-version [patch|minor|major|bump]` — bumps `app.versions.json` (`buildNumber` always +1, `buildName` semver-bumped unless `bump`) and syncs `package.json` version. `app.config.ts` reads `app.versions.json` for the native version/build numbers.
 - Supabase edge functions live in `supabase/functions/` (Deno) and are deployed with the `supabase` CLI (devDependency). `.vscode/settings.json` enables Deno only under that path.

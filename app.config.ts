@@ -16,13 +16,8 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     version: version.buildName,
     // orientation: "portrait",
     icon: "./assets/icon.png",
-    scheme: "VocabHunter",
+    scheme: "vocabhunter",
     userInterfaceStyle: "automatic",
-    splash: {
-      image: "./assets/splash.png",
-      resizeMode: "contain",
-      backgroundColor: "#047857",
-    },
     ios: {
       supportsTablet: true,
       bundleIdentifier: "com.axel_gcd.vocabhunter",
@@ -41,6 +36,14 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       softwareKeyboardLayoutMode: "pan",
     },
     plugins: [
+      [
+        "expo-splash-screen",
+        {
+          image: "./assets/splash.png",
+          resizeMode: "contain",
+          backgroundColor: "#047857",
+        },
+      ],
       [
         "expo-image-picker",
         {

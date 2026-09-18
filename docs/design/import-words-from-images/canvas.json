@@ -1,0 +1,100 @@
+{
+  "artboards": [
+    {
+      "file": "CreatePlaylist.dc.html",
+      "title": "CreatePlaylist",
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844
+    },
+    {
+      "file": "ImportPick.dc.html",
+      "title": "ImportWords — Pick",
+      "x": 480,
+      "y": 0,
+      "w": 390,
+      "h": 844
+    },
+    {
+      "file": "ImportSelected.dc.html",
+      "title": "ImportWords — 2 images",
+      "x": 960,
+      "y": 0,
+      "w": 390,
+      "h": 844
+    },
+    {
+      "file": "ImportExtracting.dc.html",
+      "title": "ImportWords — Extracting",
+      "x": 1440,
+      "y": 0,
+      "w": 390,
+      "h": 844
+    },
+    {
+      "file": "Main.dc.html",
+      "title": "ImportWords — Review",
+      "x": 1920,
+      "y": 0,
+      "w": 390,
+      "h": 844
+    },
+    {
+      "file": "ImportReviewError.dc.html",
+      "title": "ImportWords — Review, 1 image failed",
+      "x": 2400,
+      "y": 0,
+      "w": 390,
+      "h": 844
+    },
+    {
+      "file": "UpdateWordList.dc.html",
+      "title": "UpdateWordList",
+      "x": 2880,
+      "y": 0,
+      "w": 390,
+      "h": 844
+    }
+  ],
+  "annotations": [
+    {
+      "id": "flow",
+      "x": 0,
+      "y": -260,
+      "w": 720,
+      "text": "Import words from images — flow, left to right.\nCreatePlaylist → ImportWords (Pick → Extracting → Review) → PlaylistList.\nUpdateWordList reaches the same ImportWords screen via the new pill.\n\nEverything reuses existing tokens: white ground, primary #047857, secondary #94A3B8, border #D4D4D4, red #B91C1C; system font, 14px body; inputs border 1px / radius 8px / padding 4px 8px; pills radius-full / 12px vertical padding / 144px wide (or full width); tiles radius 16px / height 96px like AddCard."
+    },
+    {
+      "id": "create-note",
+      "x": 0,
+      "y": 900,
+      "w": 390,
+      "text": "CreatePlaylist: three actions no longer fit in one row (144px buttons in 342px), so they stack full-width (`big`). Primary action first; 'Create Empty' stays secondary."
+    },
+    {
+      "id": "pick-note",
+      "x": 480,
+      "y": 900,
+      "w": 870,
+      "text": "Pick: the two source tiles mirror the 'New' tab tiles and AddCard. Thumbnails are 88px, radius 8, with a remove ×. 'Extract words' is disabled until at least one image is selected.\nExtracting: images are processed one by one; a green check marks the ones already read."
+    },
+    {
+      "id": "review-note",
+      "x": 1920,
+      "y": 900,
+      "w": 870,
+      "text": "Review: one row per entry — word (language 1) and translations (language 2, separated by ;), with a delete icon. Rows scroll; the footer stays fixed like AddWord's. 'Save N words' counts rows with a word and at least one translation.\nA failed image shows the app's standard danger toast (react-native-toast-notifications, placement top) and the rest of the rows still appear."
+    },
+    {
+      "id": "update-note",
+      "x": 2880,
+      "y": 900,
+      "w": 390,
+      "text": "UpdateWordList: a second pill next to 'Add', same style (bg primary, text-xs white, py-1 px-2, rounded-full)."
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

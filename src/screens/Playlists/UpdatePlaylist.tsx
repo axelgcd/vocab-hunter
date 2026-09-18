@@ -12,7 +12,7 @@ import { useToast } from "react-native-toast-notifications";
 const UpdatePlaylist = (props: any) => {
   const navigation: any = useNavigation();
   const [playlistName, setPlaylistName] = useState(
-    props.route.params.playlistName
+    props.route.params.playlistName,
   );
   const [language1, setLanguage1] = useState(props.route.params.language1);
   const [language2, setLanguage2] = useState(props.route.params.language2);
@@ -72,7 +72,7 @@ const UpdatePlaylist = (props: any) => {
 
             <Text>Playlist name</Text>
             <TextInput
-              className="border border-borderPrimary rounded-lg py-1 px-2 mb-8"
+              className="border border-borderPrimary rounded-lg py-3.5 px-2 mb-8"
               value={playlistName}
               onChange={(e) => setPlaylistName(e.nativeEvent.text)}
             />

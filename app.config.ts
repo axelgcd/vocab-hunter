@@ -16,13 +16,8 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     version: version.buildName,
     // orientation: "portrait",
     icon: "./assets/icon.png",
-    scheme: "VocabHunter",
+    scheme: "vocabhunter",
     userInterfaceStyle: "automatic",
-    splash: {
-      image: "./assets/splash.png",
-      resizeMode: "contain",
-      backgroundColor: "#047857",
-    },
     ios: {
       supportsTablet: true,
       bundleIdentifier: "com.axel_gcd.vocabhunter",
@@ -40,6 +35,25 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       versionCode: version.buildNumber,
       softwareKeyboardLayoutMode: "pan",
     },
+    plugins: [
+      [
+        "expo-splash-screen",
+        {
+          image: "./assets/splash.png",
+          resizeMode: "contain",
+          backgroundColor: "#047857",
+        },
+      ],
+      [
+        "expo-image-picker",
+        {
+          photosPermission:
+            "VocabHunter needs access to your photos to import words from pictures of a vocabulary list.",
+          cameraPermission:
+            "VocabHunter needs the camera to photograph a vocabulary list.",
+        },
+      ],
+    ],
 
     extra: {
       SUPABASE_URL: process.env.SUPABASE_URL,

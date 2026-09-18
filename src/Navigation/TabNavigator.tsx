@@ -43,7 +43,7 @@ function MyTabs() {
         options={{
           tabBarLabel: "New",
           tabBarIcon: ({ color, size }) => (
-            <AntDesign name="pluscircle" color={color} size={size} />
+            <AntDesign name="plus-circle" color={color} size={size} />
           ),
         }}
       />

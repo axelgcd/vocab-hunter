@@ -10,7 +10,7 @@ import {
 } from "react-native";
 import { supabase } from "../../lib/supabase";
 import { Ionicons } from "@expo/vector-icons";
-import { CheckBox } from "@rneui/themed";
+import Checkbox from "expo-checkbox";
 import { capitalizeFirstLetter } from "../../lib/helpers";
 
 const UpdateWordList = (props: any) => {
@@ -108,6 +108,20 @@ const UpdateWordList = (props: any) => {
               >
                 <Text className="text-xs text-white">Add</Text>
               </TouchableOpacity>
+              <TouchableOpacity
+                className="bg-primary py-1 px-2 rounded-full"
+                onPress={() => {
+                  navigation.navigate("ImportWords", {
+                    playlistName,
+                    language1,
+                    language2,
+                    code: playlistCode,
+                    playlistId: playlistId,
+                  });
+                }}
+              >
+                <Text className="text-xs text-white">Import from images</Text>
+              </TouchableOpacity>
             </View>
             {wordList.map((word: any, index) => {
               return (
@@ -153,10 +167,11 @@ const UpdateWordList = (props: any) => {
                         <Ionicons name="pencil" color={"#047857"} size={25} />
                       </Pressable>
 
-                      <CheckBox
-                        checked={selectedWords.includes(word.id)}
-                        checkedColor="#047857"
-                        onPress={() => handleItemPress(word.id)}
+                      <Checkbox
+                        value={selectedWords.includes(word.id)}
+                        color="#047857"
+                        onValueChange={() => handleItemPress(word.id)}
+                        style={{ margin: 8 }}
                       />
                     </View>
                   )}

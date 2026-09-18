@@ -1,6 +1,7 @@
 ## Prerequisites:
 1. expo go app on your mobile device
 2. nodeJs 
+3. a `.env` file at the root (copy `.env.example`); `OPENROUTER_API_KEY` from https://openrouter.ai/keys is needed for "Add words from images"
 
 
 ## How to run:

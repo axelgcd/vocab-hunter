@@ -124,7 +124,7 @@ export default function Account() {
           }}
         >
           <View className="flex flex-row space-x-4">
-            <AntDesign name="deleteuser" color={"000"} size={22} />
+            <AntDesign name="user-delete" color={"000"} size={22} />
             <Text>Delete account</Text>
           </View>
           <Feather name="chevron-right" color={"000"} size={22} />

@@ -1,6 +1,6 @@
 import { useNavigation } from "@react-navigation/native";
 import WrapperContainer from "../../components/WrapperContainer";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { TextInput, Text, View } from "react-native";
 import ISO6391 from "iso-639-1";
 import RNPickerSelect from "react-native-picker-select";
@@ -65,7 +65,7 @@ const CreatePlaylist = (props: any) => {
         <View>
           <Text>Playlist name</Text>
           <TextInput
-            className="border border-borderPrimary rounded-lg py-1 px-2 mb-8"
+            className="border border-borderPrimary rounded-lg py-3.5 px-2 mb-8"
             value={playlistName}
             onChange={(e) => setPlaylistName(e.nativeEvent.text)}
           />
@@ -96,20 +96,27 @@ const CreatePlaylist = (props: any) => {
           </View>
         </View>
 
-        <View className="flex flex-row justify-around">
+        <View className="flex flex-col space-y-4">
           <Button
-            text="Create Empty"
-            secondary
-            onPress={() => {
-              handleCreatePlaylist();
-              navigation.navigate("PlaylistList");
+            text="Add words from images"
+            big
+            onPress={async () => {
+              const playListId = await handleCreatePlaylist();
+              navigation.navigate("ImportWords", {
+                playlistName,
+                language1,
+                language2,
+                code: code,
+                playlistId: playListId,
+              });
             }}
             disabled={
               playlistName === "" || language1 === "" || language2 === ""
             }
           />
           <Button
-            text="Add words"
+            text="Add words manually"
+            big
             onPress={async () => {
               const playListId = await handleCreatePlaylist();
               navigation.navigate("AddWord", {
@@ -119,6 +126,18 @@ const CreatePlaylist = (props: any) => {
                 code: code,
                 playlistId: playListId,
               });
+            }}
+            disabled={
+              playlistName === "" || language1 === "" || language2 === ""
+            }
+          />
+          <Button
+            text="Create Empty"
+            big
+            secondary
+            onPress={() => {
+              handleCreatePlaylist();
+              navigation.navigate("PlaylistList");
             }}
             disabled={
               playlistName === "" || language1 === "" || language2 === ""

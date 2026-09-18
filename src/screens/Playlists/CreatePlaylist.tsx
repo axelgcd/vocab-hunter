@@ -1,6 +1,6 @@
 import { useNavigation } from "@react-navigation/native";
 import WrapperContainer from "../../components/WrapperContainer";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { TextInput, Text, View } from "react-native";
 import ISO6391 from "iso-639-1";
 import RNPickerSelect from "react-native-picker-select";
@@ -65,7 +65,7 @@ const CreatePlaylist = (props: any) => {
         <View>
           <Text>Playlist name</Text>
           <TextInput
-            className="border border-borderPrimary rounded-lg py-1 px-2 mb-8"
+            className="border border-borderPrimary rounded-lg py-3.5 px-2 mb-8"
             value={playlistName}
             onChange={(e) => setPlaylistName(e.nativeEvent.text)}
           />

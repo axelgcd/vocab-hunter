@@ -29,8 +29,6 @@ interface PickedImage {
   width?: number;
 }
 
-// One editable row: translations are kept as the raw text the user types,
-// several translations separated by ";", and split only on save.
 interface Row {
   word: string;
   translations: string;
@@ -115,13 +113,13 @@ const ImportWords = (props: any) => {
         const entries = await extractVocabFromImage(
           images[i],
           language1,
-          language2
+          language2,
         );
         entries.forEach((e) =>
           newRows.push({
             word: e.word,
             translations: e.translations.join(`${SEPARATOR} `),
-          })
+          }),
         );
       } catch (error) {
         failures++;
@@ -151,7 +149,7 @@ const ImportWords = (props: any) => {
 
   const updateRow = (index: number, patch: Partial<Row>) =>
     setRows((prev) =>
-      prev.map((row, i) => (i === index ? { ...row, ...patch } : row))
+      prev.map((row, i) => (i === index ? { ...row, ...patch } : row)),
     );
 
   const removeRow = (index: number) =>
@@ -182,7 +180,7 @@ const ImportWords = (props: any) => {
   };
 
   const renderPick = () => (
-    <View className="flex flex-col h-full pt-4 pb-8">
+    <View className="flex flex-col h-full pt-4 pb-24">
       <Text className="mb-6">
         Photograph each page of your list, or pick photos you already took.
       </Text>
@@ -249,12 +247,11 @@ const ImportWords = (props: any) => {
   );
 
   const renderReview = () => (
-    <View className="flex flex-col h-full pt-4">
+    <View className="flex flex-col h-full pt-4 pb-16">
       <View className="flex flex-row space-x-2 pr-8 mb-2">
         <Text className="flex-1">Word in {ISO6391.getName(language1)}</Text>
         <Text className="flex-1">
-          Translations in {ISO6391.getName(language2)}, separated by{" "}
-          {SEPARATOR}
+          Translations in {ISO6391.getName(language2)}, separated by {SEPARATOR}
         </Text>
       </View>
       <ScrollView
@@ -295,19 +292,19 @@ const ImportWords = (props: any) => {
         >
           <Text className="font-medium">+ Add row</Text>
         </Pressable>
+        <View className="flex flex-row justify-around pt-6 pb-8">
+          <Button
+            text="Add more images"
+            secondary
+            onPress={() => setStep("pick")}
+          />
+          <Button
+            text={`Save ${validCount} ${validCount === 1 ? "word" : "words"}`}
+            onPress={save}
+            disabled={validCount === 0 || saving}
+          />
+        </View>
       </ScrollView>
-      <View className="flex flex-row justify-around pt-6 pb-8">
-        <Button
-          text="Add more images"
-          secondary
-          onPress={() => setStep("pick")}
-        />
-        <Button
-          text={`Save ${validCount} ${validCount === 1 ? "word" : "words"}`}
-          onPress={save}
-          disabled={validCount === 0 || saving}
-        />
-      </View>
     </View>
   );
 

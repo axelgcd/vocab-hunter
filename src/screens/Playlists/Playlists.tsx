@@ -37,12 +37,12 @@ const Playlists = (props: any) => {
       const playlists = data.map((item: any) => item.playlist);
       const filteredPlaylists = playlists.filter(
         (playlist: any) =>
-          playlist.name.includes(search) || playlist.code.includes(search)
+          playlist.name.includes(search) || playlist.code.includes(search),
       );
       if (filteredPlaylists.length === 0) return [];
       for (let i = 0; i < data.length; i++) {
         filteredPlaylists[i].word_number = await getWordCount(
-          filteredPlaylists[i]
+          filteredPlaylists[i],
         );
         playListFollowedRef.current.push(filteredPlaylists[i].id);
       }
@@ -125,11 +125,11 @@ const Playlists = (props: any) => {
     <WrapperContainer title={"My Playlists"}>
       <SearchBar search={search} setSearch={setSearch} />
       <ScrollView className="mt-2 pt-2 " showsVerticalScrollIndicator={false}>
-        {playlists.map((playlist: any) => {
+        {playlists.map((playlist: any, index: number) => {
           const followed = playListFollowedRef.current.includes(playlist.id);
           return (
             <PlaylistCard
-              key={playlist.id}
+              key={`${playlist.id}-${index}`}
               name={playlist.name}
               wordNumber={playlist.word_number}
               playlistName={playlist.name}

@@ -32,7 +32,7 @@ Environment: `.env` (git-ignored, see `.env.example`) must define `SUPABASE_URL`
 - `translation` — join `word1` → `word2`; FKs are named `translation_word1_fkey` / `translation_word2_fkey` and queries rely on those names for embedded selects, e.g. `word.select("*, translation!translation_word1_fkey(word!translation_word2_fkey(*))")`. A source word in `language1` links to its translations (rows in `word` with `language2`) through this table.
 - `user_playlist_follow_join` — `user_id` ↔ `playlist_id`, for playlists followed via code (`FindPlaylist`)
 
-**Image import** — `src/lib/vocabExtraction.ts` is the only file that talks to the AI provider (OpenRouter, model constant `MODEL`); `src/lib/words.ts` bulk-inserts `{word, translations[]}` entries; `ImportWords` screen drives pick → extract → review → save. Design: `docs/superpowers/specs/2026-09-15-image-vocab-import-design.md`.
+**Image import** — `src/lib/vocabExtraction.ts` is the only file that talks to the AI provider (OpenRouter, model constant `MODEL`); `src/lib/words.ts` bulk-inserts `{word, translations[]}` entries; `ImportWords` screen drives pick → extract → review → save.
 
 There is no schema file in the repo (`supabase/seed.sql` is empty); the schema lives in the hosted Supabase project. Account deletion calls the `delete_user_account` edge function (`supabase/functions/delete_user_account`) with the service-role key.
 

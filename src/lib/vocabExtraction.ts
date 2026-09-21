@@ -4,7 +4,7 @@ import { OPENROUTER_API_KEY } from "@env";
 
 // Model is a code constant on purpose: it is feature-specific, and a future
 // step is to read it from the DB so it can change without a release.
-const MODEL = "openrouter/free";
+const MODEL = "nex-agi/nex-n2.5-pro:free";
 const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
 const MAX_IMAGE_WIDTH = 1280;
 

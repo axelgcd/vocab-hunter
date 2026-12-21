@@ -12,7 +12,7 @@
 read expo doc if any issues
 
 ## Project structure:
-1. No real backend yet (to lazy to set a free tier aws server for now lol)
+1. No real backend yet (Next step is to gather supabase calls properly in dedicated backend)
 2. We use supabase from front end for all the CRUD (Create, Read, Update, Delete) operations. 
 3. Supabase is an open source Firebase alternative, operates postgresSql DB, auth service storage and instant API.
 4. Each tab of the bottom navbar is a stack, add the new screen to the intended tab in src/navigation 
